@@ -2,12 +2,12 @@ import 'dart:io';
 import 'package:expensy/utils/currencies.dart';
 import 'package:expensy/utils/excelDataHandler.dart';
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:restart_app/restart_app.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:expensy/l10n/app_localizations.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -27,6 +27,15 @@ class SettingPage extends StatelessWidget {
   Future<void> saveDefaultCurrency(String value) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     await prefs.setString('currency', value);
+  }
+
+  Future<bool> hasStoragePermission() async {
+    var status = await Permission.manageExternalStorage.request();
+    if (status.isGranted) return true;
+
+    // Android 10 or previous
+    status = await Permission.storage.request();
+    return status.isGranted;
   }
 
   @override
@@ -125,11 +134,10 @@ class SettingPage extends StatelessWidget {
                       height: 42,
                       child: IconButton.filled(
                         onPressed: () async {
-                          String? path = await FilePicker.platform.getDirectoryPath();
-                          // var status = await Permission.storage.request();
-                          var status = await Permission.manageExternalStorage.request();
-
-                          if (status.isGranted) {
+                          String? path = await FilePicker.getDirectoryPath();
+                          // var status = await Permission.manageExternalStorage.request();
+                          // if (status.isGranted) {
+                          if (await hasStoragePermission()) {
                             if (path != null) {
                               bool result = await isarService.exportDB(path);
 
@@ -173,10 +181,10 @@ class SettingPage extends StatelessWidget {
                       child: IconButton.filled(
                         iconSize: 20,
                         onPressed: () async {
-                          String? path = await FilePicker.platform.getDirectoryPath();
-                          // var status = await Permission.storage.request();
-                          var status = await Permission.manageExternalStorage.request();
-                          if (status.isGranted && path != null) {
+                          String? path = await FilePicker.getDirectoryPath();
+                          // var status = await Permission.manageExternalStorage.request();
+                          // if (status.isGranted && path != null) {
+                          if (await hasStoragePermission() && path != null) {
                             List<Expense> expenses = await isarService.getExpenses();
                             bool result = exportToExcel(expenses, path);
 
@@ -229,12 +237,12 @@ class SettingPage extends StatelessWidget {
                       height: 42,
                       child: IconButton.filled(
                         onPressed: () async {
-                          FilePickerResult? result = await FilePicker.platform.pickFiles();
+                          PlatformFile? result = await FilePicker.pickFile();
                           if(result == null) {
                             return ;
                           }
-                          else if (result.files.single.name.endsWith('.isar')) {
-                            File file = File(result.files.single.path!);
+                          else if (result.name.endsWith('.isar')) {
+                            File file = File(result.path!);
                             isarService.importDb(file).then((_) {
                               Restart.restartApp();
                             });
@@ -289,12 +297,12 @@ class SettingPage extends StatelessWidget {
                       height: 42,
                       child: IconButton.filled(
                         onPressed: () async {
-                          FilePickerResult? result = await FilePicker.platform.pickFiles(allowedExtensions: ['xls', 'xlsx'], type: FileType.custom);
+                          PlatformFile? result = await FilePicker.pickFile(allowedExtensions: ['xls', 'xlsx'], type: FileType.custom);
                           if(result == null) {
                             return ;
                           }
-                          else if (result.files.single.name.endsWith('.xls') || result.files.single.name.endsWith('.xlsx')) {
-                            File file = File(result.files.single.path!);
+                          else if (result.name.endsWith('.xls') || result.name.endsWith('.xlsx')) {
+                            File file = File(result.path!);
                             if(!context.mounted) return;
 
                             var (state, message) = await importFromExcel(file, context, isarService);

@@ -51,6 +51,7 @@
   "graphicView": "Visualizza grafico",
   "year": "Anno",
   "month": "Mese",
+  "allYears": "Tutti gli anni",
   "chart": "Grafico",
   "importFromExcel": "Importa dati da un file excel",
   "importFromExcelNote": "Consultare la documentazione per conoscere come impostare correttamente i dati nel file excel",

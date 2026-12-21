@@ -1,7 +1,7 @@
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:expensy/utils/sortTypes.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:expensy/l10n/app_localizations.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 import '../../entities/expense.dart';
@@ -49,7 +49,7 @@ class _PopUpSortButtonState extends State<PopUpSortButton> {
                   trailing: const Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(FontAwesomeIcons.arrowUpLong, size: 18,),
+                      FaIcon(FontAwesomeIcons.arrowUpLong, size: 18,),
                       Icon(Icons.date_range),
                     ],
                   )
@@ -66,7 +66,7 @@ class _PopUpSortButtonState extends State<PopUpSortButton> {
                 trailing: const Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(FontAwesomeIcons.arrowDownLong, size: 18,),
+                    FaIcon(FontAwesomeIcons.arrowDownLong, size: 18,),
                     Icon(Icons.date_range),
                   ],
                 ),
@@ -80,7 +80,7 @@ class _PopUpSortButtonState extends State<PopUpSortButton> {
               },
               child: ListTile(
                 title: Text(AppLocalizations.of(context)!.highestAmount),
-                trailing: const Icon(FontAwesomeIcons.arrowUpWideShort),
+                trailing: const FaIcon(FontAwesomeIcons.arrowUpWideShort),
               )
           ),
           PopupMenuItem(
@@ -91,7 +91,7 @@ class _PopUpSortButtonState extends State<PopUpSortButton> {
               },
               child: ListTile(
                 title: Text(AppLocalizations.of(context)!.lowestAmount),
-                trailing: const Icon(FontAwesomeIcons.arrowDownShortWide),
+                trailing: const FaIcon(FontAwesomeIcons.arrowDownShortWide),
               )
           ),
         ]

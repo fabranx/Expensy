@@ -3,16 +3,14 @@ import 'package:expensy/components/drawer.dart';
 import 'package:expensy/components/navBarColorHandler.dart';
 import 'package:expensy/components/pages/expenses_list_page.dart';
 import 'package:expensy/entities/expense.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:form_builder_validators/localization/l10n.dart';
 import 'package:intl/intl.dart';
 import 'components/buttons/popUpSortButton.dart';
 import 'utils/isar_service.dart';
 import 'components/forms/form_addEdit_Expense.dart';
-
-import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:expensy/l10n/app_localizations.dart';
 import 'package:adaptive_theme/adaptive_theme.dart';
 import 'package:expensy/utils/sortTypes.dart';
 
@@ -35,13 +33,10 @@ class MyApp extends StatelessWidget {
     return AdaptiveTheme(
       light:  ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.lightGreenAccent, brightness: Brightness.light),
-        appBarTheme: AppBarTheme.of(context).copyWith(
-          color: Colors.lightGreen[200],
-        ),
+        appBarTheme: AppBarTheme.of(context).copyWith(backgroundColor: Colors.lightGreen[200]),
         brightness: Brightness.light,
-        // scaffoldBackgroundColor: Colors.lime[50],
         fontFamily: 'Lato',
-        dialogTheme: DialogTheme(
+        dialogTheme: DialogThemeData(
           backgroundColor: Colors.lime[50],
           surfaceTintColor: Colors.lime
         ),
@@ -53,7 +48,7 @@ class MyApp extends StatelessWidget {
         scaffoldBackgroundColor: Colors.blueGrey[900],
         fontFamily: 'Lato',
 
-        dialogTheme: DialogTheme(
+        dialogTheme: DialogThemeData(
           backgroundColor: Colors.blueGrey[900],
           surfaceTintColor: Colors.lime[50]
         ),
@@ -66,9 +61,7 @@ class MyApp extends StatelessWidget {
         darkTheme: darkTheme,
         localizationsDelegates: const [
           AppLocalizations.delegate,
-          GlobalMaterialLocalizations.delegate,
-          GlobalWidgetsLocalizations.delegate,
-          GlobalCupertinoLocalizations.delegate,
+          ...GlobalMaterialLocalizations.delegates,
           FormBuilderLocalizations.delegate,
         ],
         supportedLocales: const [
@@ -78,6 +71,7 @@ class MyApp extends StatelessWidget {
         home: MyHomePage(isarService: service),
         debugShowCheckedModeBanner: false,
         debugShowMaterialGrid: false,
+
       )
     );
   }
@@ -166,7 +160,6 @@ class _MyHomePageState extends State<MyHomePage> {
                 textAlign: TextAlign.center,
                 textAlignVertical: TextAlignVertical.center,
                 allowClear: true,
-                // clearIcon: Icon(Icons.clear, size: 22,),
                 style: TextStyle(color: Theme.of(context).colorScheme.tertiary, fontSize: 16),
                 name: 'Range',
                 firstDate: DateTime(1950),

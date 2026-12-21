@@ -1,6 +1,6 @@
 import 'package:expensy/entities/payment_account.dart';
 import 'package:expensy/entities/tags.dart';
-import 'package:isar/isar.dart';
+import 'package:isar_community/isar.dart';
 
 part 'expense.g.dart';
 

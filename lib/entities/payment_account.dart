@@ -1,4 +1,4 @@
-import 'package:isar/isar.dart';
+import 'package:isar_community/isar.dart';
 import 'expense.dart';
 part 'payment_account.g.dart';
 

@@ -3,8 +3,9 @@ import 'package:expensy/components/pages/chart_page.dart';
 import 'package:expensy/components/pages/payment_accounts_page.dart';
 import 'package:expensy/components/pages/settings_page.dart';
 import 'package:expensy/components/pages/tags_page.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:expensy/l10n/app_localizations.dart';
+
 
 import '../utils/isar_service.dart';
 

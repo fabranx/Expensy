@@ -1,8 +1,8 @@
 import 'package:expensy/components/forms/form_editTag.dart';
 import 'package:expensy/components/pages/tags_expenses_page.dart';
 import 'package:expensy/utils/isar_service.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:expensy/l10n/app_localizations.dart';
 
 
 class TagsPage extends StatelessWidget {

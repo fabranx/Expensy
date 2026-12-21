@@ -51,6 +51,7 @@
   "graphicView": "View By",
   "year": "Year",
   "month": "Month",
+  "allYears": "All years",
   "chart": "Chart",
   "importFromExcel": "Import data from an excel file",
   "importFromExcelNote": "Refer to the documentation to learn how to correctly set the data in the excel file",

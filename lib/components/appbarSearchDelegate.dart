@@ -1,8 +1,8 @@
 import 'dart:async';
 import 'package:expensy/components/pages/expenses_list_page.dart';
 import 'package:expensy/utils/isar_service.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:expensy/l10n/app_localizations.dart';
 
 import '../entities/expense.dart';
 
@@ -50,11 +50,6 @@ class AppBarSearchDelegate extends SearchDelegate {
       return expensesStreamList();
     }
   }
-
-  // @override
-  // void showResults(BuildContext context) {
-  // close(context, query);
-  // }
 
   @override
   Widget buildSuggestions(BuildContext context) {

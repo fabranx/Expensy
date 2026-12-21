@@ -3,7 +3,7 @@ import 'package:expensy/entities/payment_account.dart';
 import 'package:intl/intl.dart';
 import 'package:path/path.dart' as path;
 import 'package:path_provider/path_provider.dart';
-import 'package:isar/isar.dart';
+import 'package:isar_community/isar.dart';
 import '../entities/expense.dart';
 import '../entities/tags.dart';
 

@@ -1,8 +1,8 @@
 import 'package:expensy/components/forms/form_addPayAccount.dart';
 import 'package:expensy/components/pages/payment_account_expenses_page.dart';
 import 'package:expensy/utils/isar_service.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:expensy/l10n/app_localizations.dart';
 
 
 class PaymentAccountsPage extends StatelessWidget {

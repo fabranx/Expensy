@@ -3,12 +3,12 @@ import 'package:expensy/entities/expense.dart';
 import 'package:expensy/entities/payment_account.dart';
 import 'package:expensy/entities/tags.dart';
 import 'package:expensy/utils/isar_service.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:form_builder_validators/form_builder_validators.dart';
 import 'package:intl/intl.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:expensy/l10n/app_localizations.dart';
 
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../utils/currencies.dart';
@@ -228,7 +228,7 @@ class ExpensesFormState extends State<ExpensesForm> {
                       ),
                       /// TAGS
                       Center(
-                        child: FormBuilderFilterChip<String>(
+                        child: FormBuilderFilterChips<String>(
                           autovalidateMode: AutovalidateMode.onUserInteraction,
                           decoration: const InputDecoration(
                             labelText: 'Tags',
@@ -373,9 +373,6 @@ class ExpensesFormState extends State<ExpensesForm> {
                           },
                           child: Text(AppLocalizations.of(context)!.addRefund),
                         ),
-                        // Row(
-                      //   children: [],
-                      // ),
 
                       const SizedBox(height: 20,),
                       /// FORM BUTTONS

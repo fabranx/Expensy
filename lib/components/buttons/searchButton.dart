@@ -1,5 +1,5 @@
 import 'package:expensy/utils/isar_service.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../appbarSearchDelegate.dart';
 

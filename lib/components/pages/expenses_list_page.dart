@@ -1,13 +1,12 @@
 import 'package:expensy/entities/expense.dart';
 import 'package:expensy/entities/tags.dart';
 import 'package:expensy/utils/isar_service.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:expensy/l10n/app_localizations.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
-
 import 'package:intl/intl.dart';
-
 import '../forms/form_addEdit_Expense.dart';
+
 
 class ExpensesListPage extends StatelessWidget {
   final IsarService isarService;
@@ -80,7 +79,6 @@ class ExpensesListPage extends StatelessWidget {
                             )
                           ]
                         ),
-                        // color: Colors.green,
                         child: Padding(
                           padding: const EdgeInsets.only(left: 12, right: 12, bottom: 0),
                           child: Column(
@@ -169,7 +167,6 @@ class ExpensesListPage extends StatelessWidget {
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
                                       Text(
-                                        // DateFormat('dd/MM/yyyy').format(expensesList![expenseIndex].date),
                                         DateFormat('dd/MM/yyyy', Localizations.localeOf(context).languageCode).format(expensesList[expenseIndex].date),
                                         style: TextStyle(
                                             color: Theme.of(context).colorScheme.tertiary,
@@ -284,7 +281,6 @@ class ExpensesListPage extends StatelessWidget {
                             ListTile(
                               title: SingleChildScrollView(
                                 scrollDirection: Axis.horizontal,
-                                // padding: EdgeInsets.only(left: 0, bottom: 10, right: 0, top: 10),
                                 child: Row(
                                   children: () {
                                     List<Widget> chipsList = [];

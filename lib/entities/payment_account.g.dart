@@ -7,7 +7,7 @@ part of 'payment_account.dart';
 // **************************************************************************
 
 // coverage:ignore-file
-// ignore_for_file: duplicate_ignore, non_constant_identifier_names, constant_identifier_names, invalid_use_of_protected_member, unnecessary_cast, prefer_const_constructors, lines_longer_than_80_chars, require_trailing_commas, inference_failure_on_function_invocation, unnecessary_parenthesis, unnecessary_raw_strings, unnecessary_null_checks, join_return_with_assignment, prefer_final_locals, avoid_js_rounded_ints, avoid_positional_boolean_parameters, always_specify_types
+// ignore_for_file: duplicate_ignore, non_constant_identifier_names, constant_identifier_names, invalid_use_of_protected_member, unnecessary_cast, prefer_const_constructors, lines_longer_than_80_chars, require_trailing_commas, inference_failure_on_function_invocation, unnecessary_parenthesis, unnecessary_raw_strings, unnecessary_null_checks, join_return_with_assignment, prefer_final_locals, avoid_js_rounded_ints, avoid_positional_boolean_parameters, always_specify_types, experimental_member_use
 
 extension GetPaymentAccountCollection on Isar {
   IsarCollection<PaymentAccount> get paymentAccounts => this.collection();
@@ -56,7 +56,7 @@ const PaymentAccountSchema = CollectionSchema(
   getId: _paymentAccountGetId,
   getLinks: _paymentAccountGetLinks,
   attach: _paymentAccountAttach,
-  version: '3.1.0+1',
+  version: '3.4.1',
 );
 
 int _paymentAccountEstimateSize(
